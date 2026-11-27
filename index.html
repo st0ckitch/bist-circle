@@ -182,7 +182,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="#how" style="color: #0D1B3E; text-decoration: none; font-size: 14px; font-weight: 600;">How it works</a>
         <a href="#feedback" onClick="{{ openFeedback }}" style="color: #0D1B3E; text-decoration: none; font-size: 14px; font-weight: 600;">Feedback</a>
         <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openAccount }}" style="background: transparent; border: 1px solid rgba(13,27,62,.3); color: #0D1B3E; font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 700; padding: 10px 18px; border-radius: 999px; cursor: pointer; transition: all .25s;" style-hover="border-color: #0D1B3E; background: #0D1B3E; color: #FFFFFF;">{{ t.myAccount }}</button></sc-if>
-        <a href="#vote" style="background: #F2B32C; color: #0D1B3E; text-decoration: none; font-size: 13.5px; font-weight: 800; padding: 10px 18px; border-radius: 999px; transition: all .25s;" style-hover="background: #0D1B3E; color: #FFFFFF;">Choose your topic</a>
       </div>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menuOpen }}" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(13,27,62,.25); border-radius: 12px; background: transparent; color: #0D1B3E; font-size: 19px; line-height: 1; cursor: pointer; padding: 0;">{{ menuIcon }}</button>
     </div>
@@ -194,7 +193,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="#how" onClick="{{ closeMenu }}" style="color: #0D1B3E; text-decoration: none; font-size: 16px; font-weight: 700; padding: 13px 6px;">How it works</a>
         <a href="#feedback" onClick="{{ openFeedback }}" style="color: #0D1B3E; text-decoration: none; font-size: 16px; font-weight: 700; padding: 13px 6px;">Feedback</a>
         <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openAccount }}" style="margin-top: 4px; border: 1px solid rgba(13,27,62,.3); background: transparent; color: #0D1B3E; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; padding: 13px 18px; border-radius: 999px; cursor: pointer;">{{ t.myAccount }}</button></sc-if>
-        <a href="#vote" onClick="{{ closeMenu }}" style="background: #F2B32C; color: #0D1B3E; text-decoration: none; text-align: center; font-size: 15px; font-weight: 800; padding: 13px 18px; border-radius: 999px;">Choose your topic</a>
       </div>
     </sc-if>
   </nav>
@@ -423,33 +421,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div id="vote" class="vote-anchor">
     <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ true }}">
       <div class="vote" data-screen-label="Topic vote">
-        <div class="vote-head">
-          <div>
-            <h3 class="vote-title">{{ t.voteTitle }}</h3>
-            <p class="vote-text">{{ t.voteText }}</p>
-          </div>
-          <div class="vote-count">{{ topicCount }}</div>
-        </div>
-        <sc-if value="{{ hasLeaders }}" hint-placeholder-val="{{ true }}">
-          <div class="vote-leaders"><span>{{ t.voteLeaders }}:</span><sc-for list="{{ topicLeaders }}" as="leader" hint-placeholder-count="3"><span class="vote-leader"><b>{{ leader.rank }}</b><span>{{ leader.title }}</span></span></sc-for></div>
-        </sc-if>
-        <div class="vote-groups">
-          <sc-for list="{{ topicGroups }}" as="group" hint-placeholder-count="3">
-            <div>
-              <div class="vote-group-title">{{ group.title }}</div>
-              <sc-for list="{{ group.topics }}" as="topic" hint-placeholder-count="5">
-                <button type="button" class="vote-row" aria-pressed="{{ topic.mine }}" onClick="{{ topic.toggle }}">
-                  <span class="vote-check" aria-hidden="true">{{ topic.check }}</span>
-                  <span class="vote-main">
-                    <span class="vote-label"><span>{{ topic.title }}</span><span class="vote-n">{{ topic.votes }}</span></span>
-                    <span class="vote-bar" aria-hidden="true"><span style="{{ topic.bar }}"></span></span>
-                  </span>
-                </button>
-              </sc-for>
-            </div>
-          </sc-for>
-        </div>
-        <sc-if value="{{ voteFailed }}" hint-placeholder-val="{{ false }}"><div class="vote-error" role="alert">{{ t.voteError }}</div></sc-if>
+        <h3 class="vote-title">{{ t.voteTitle }}</h3>
+        <p class="vote-text">{{ t.voteText }}</p>
       </div>
     </sc-if>
     </div>
@@ -1063,8 +1036,8 @@ class Component extends DCLogic {
     "growthTitle": "Growth & Development",
     "growthIntro": "Masterclasses and sessions for the Circle community.",
     "moreInfo": "More information",
-    "voteTitle": "Vote for the next topics",
-    "voteText": "Tick every topic you would like a session or masterclass on, as many as you like. We plan the programme around the results.",
+    "voteTitle": "Voting has ended",
+    "voteText": "Thank you for taking part! We will let you know about the planned sessions and masterclasses soon.",
     "voteCount": "{n} responses so far",
     "voteLeaders": "Most wanted so far",
     "voteError": "Your vote could not be saved. Please try again."
