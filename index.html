@@ -163,6 +163,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .vote-error { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: #C8102E; }
   @media (max-width: 1000px) { .vote-groups { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .vote { padding: 20px 16px; } .vote-title { font-size: 20px; } }
+  .results { margin-top: 0; }
+  .results-kicker { font-size: 12px; font-weight: 800; letter-spacing: .24em; color: #C8102E; margin-bottom: 10px; }
+  .results-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .results-item { display: flex; flex-direction: column; gap: 12px; background: #F6F4EE; border: 1px solid #E7E4DB; border-radius: 16px; padding: 18px; }
+  .results-item.first { background: rgba(242,179,44,.14); border-color: #F2B32C; }
+  .results-top { display: flex; align-items: center; gap: 12px; }
+  .results-rank { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #0D1B3E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-family: Sora, sans-serif; font-size: 15px; font-weight: 800; }
+  .results-item.first .results-rank { background: #F2B32C; color: #0D1B3E; }
+  .results-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; color: #0D1B3E; }
+  .results-votes { font-size: 13px; font-weight: 800; color: #16295B; }
+  @media (max-width: 900px) { .results-list { grid-template-columns: 1fr; } }
 </style>
 </helmet>
 
@@ -279,6 +290,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
   </div>
+
+  <section id="vote" data-screen-label="Topic vote results" style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 0; scroll-margin-top: 90px;">
+    <div class="vote results">
+      <div class="vote-head">
+        <div>
+          <div class="results-kicker">{{ t.resultsKicker }}</div>
+          <h2 class="vote-title">{{ t.resultsTitle }}</h2>
+          <p class="vote-text">{{ t.resultsText }}</p>
+        </div>
+      </div>
+      <ol class="results-list">
+        <sc-for list="{{ voteResults }}" as="item" hint-placeholder-count="3">
+          <li class="{{ item.cls }}">
+            <div class="results-top"><span class="results-rank" aria-hidden="true">{{ item.rank }}</span><span class="results-title">{{ item.title }}</span></div>
+            <span class="vote-bar" aria-hidden="true"><span style="{{ item.bar }}"></span></span>
+            <span class="results-votes">{{ item.votes }}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
 
   <section id="how" data-screen-label="How it works" style="max-width: 1200px; margin: 0 auto; padding: 76px 24px 36px;">
     <div style="font-size: 12px; font-weight: 800; letter-spacing: .24em; color: #C8102E; margin-bottom: 14px;">USING YOUR BENEFITS</div>
@@ -418,14 +450,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </sc-for>
       </div>
     </sc-if>
-    <div id="vote" class="vote-anchor">
-    <sc-if value="{{ hasTopics }}" hint-placeholder-val="{{ true }}">
-      <div class="vote" data-screen-label="Topic vote">
-        <h3 class="vote-title">{{ t.voteTitle }}</h3>
-        <p class="vote-text">{{ t.voteText }}</p>
-      </div>
-    </sc-if>
-    </div>
   </section>
 
   <section data-screen-label="Partner CTA" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 84px;">
@@ -1038,6 +1062,10 @@ class Component extends DCLogic {
     "moreInfo": "More information",
     "voteTitle": "Voting has ended",
     "voteText": "Thank you for taking part! We will let you know about the planned sessions and masterclasses soon.",
+    "resultsKicker": "TOPIC VOTE RESULTS",
+    "resultsTitle": "The results are in",
+    "resultsText": "Thank you to everyone who voted on the website and through the Google form. These are the three topics the Circle community wants most. We will share the dates of the sessions and masterclasses soon.",
+    "resultsVotes": "{n} votes",
     "voteCount": "{n} responses so far",
     "voteLeaders": "Most wanted so far",
     "voteError": "Your vote could not be saved. Please try again."
@@ -1265,6 +1293,25 @@ class Component extends DCLogic {
       if (err.error === "unauthorized" || err.error === "no_active_student") return this.signOut(err.error === "no_active_student" ? this.errorText(err) : "");
       this.setState({ topics: before, voteFailed: true });
     }
+  }
+
+  // The final result of the Growth & Development topic vote: website and Google form votes added together.
+  VOTE_RESULTS = [
+    { title: "Cooking masterclass", votes: 36 },
+    { title: "Technology and digital wellbeing", votes: 29 },
+    { title: "Ceramics", votes: 25 }
+  ];
+
+  // The winning topics for the results card, each with a bar for its share of the top topic's votes.
+  voteResults() {
+    const most = Math.max(1, ...this.VOTE_RESULTS.map(r => r.votes));
+    return this.VOTE_RESULTS.map((r, i) => ({
+      rank: String(i + 1),
+      title: r.title,
+      votes: this.T.resultsVotes.replace("{n}", r.votes),
+      cls: i === 0 ? "results-item first" : "results-item",
+      bar: { width: Math.round((r.votes / most) * 100) + "%", background: i === 0 ? "#F2B32C" : "#16295B" }
+    }));
   }
 
   // The vote's groups of topics, with a bar for each topic's share of the most votes, and the three most wanted.
@@ -1591,6 +1638,7 @@ class Component extends DCLogic {
       noEvents: this.state.offersState === "ready" && this.state.events.length === 0,
       hasSessions: this.state.offersState === "ready" && this.state.sessions.length > 0,
       ...this.topicVals(),
+      voteResults: this.voteResults(),
       signedIn: this.state.signedIn,
       signedOut: !this.state.signedIn,
       openLogin: () => this.openAuth("login"),
